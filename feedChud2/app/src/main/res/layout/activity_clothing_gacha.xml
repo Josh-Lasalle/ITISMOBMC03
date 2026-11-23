@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/clothing_gacha_background"
+    tools:context=".ClothingGachaActivity">
+
+    <ImageView
+        android:id="@+id/imageView27"
+        android:layout_width="155dp"
+        android:layout_height="85dp"
+        android:layout_marginEnd="36dp"
+        android:layout_marginBottom="196dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:srcCompat="@drawable/gacha_pull_button" />
+
+    <ImageView
+        android:id="@+id/imageView28"
+        android:layout_width="155dp"
+        android:layout_height="85dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="196dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/imageView27"
+        app:srcCompat="@drawable/gacha_pull_button" />
+
+    <ImageView
+        android:id="@+id/imageView29"
+        android:layout_width="45dp"
+        android:layout_height="49dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="117dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/gacha_info_button" />
+
+    <ImageView
+        android:id="@+id/gachabackclothing"
+        android:layout_width="47dp"
+        android:layout_height="49dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="26dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/gacha_x" />
+
+    <ImageView
+        android:id="@+id/imageView31"
+        android:layout_width="231dp"
+        android:layout_height="97dp"
+        android:layout_marginTop="-5dp"
+        android:layout_marginEnd="-8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/gacha_coin_holder" />
+
+    <ImageView
+        android:id="@+id/imageView32"
+        android:layout_width="99dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="117dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintStart_toEndOf="@+id/gachabackclothing"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/chudcoin" />
+</androidx.constraintlayout.widget.ConstraintLayout>

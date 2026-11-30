@@ -1,8 +1,6 @@
 package com.example.feedchud;
 
 import android.os.Bundle;
-import android.widget.ImageView;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -10,6 +8,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class FoodGachaActivity extends AppCompatActivity {
+    private GachaScreenController gachaController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,11 +22,22 @@ public class FoodGachaActivity extends AppCompatActivity {
         });
 
 
-        ImageView gachaback = findViewById(R.id.gachaback);
+        gachaController = new GachaScreenController(this,
+                R.id.gachaback, R.id.gachaInfo, R.id.coinCount,
+                R.id.pullSingleButton, R.id.pullTenButton,
+                R.id.pullSingleLabel, R.id.pullTenLabel,
+                GachaCatalog.Banner.FOOD);
+    }
 
-        gachaback.setOnClickListener(v -> {
-            finish();
-        });
+    @Override
+    protected void onStart() {
+        super.onStart();
+        gachaController.start();
+    }
 
+    @Override
+    protected void onStop() {
+        gachaController.stop();
+        super.onStop();
     }
 }

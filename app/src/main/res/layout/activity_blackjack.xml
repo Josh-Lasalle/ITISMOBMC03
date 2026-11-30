@@ -9,42 +9,174 @@
     tools:context=".BlackjackActivity">
 
     <ImageView
-        android:id="@+id/imageView34"
-        android:layout_width="231dp"
-        android:layout_height="97dp"
-        android:layout_marginTop="-5dp"
-        android:layout_marginEnd="-20dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/blackjack_coin_holder" />
-
-    <ImageView
-        android:id="@+id/imageView35"
-        android:layout_width="53dp"
-        android:layout_height="53dp"
-        android:layout_marginStart="228dp"
-        android:layout_marginTop="16dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/chudcoin" />
-
-    <ImageView
-        android:id="@+id/imageView36"
-        android:layout_width="149dp"
-        android:layout_height="100dp"
-        android:layout_marginStart="131dp"
-        android:layout_marginBottom="205dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:srcCompat="@drawable/blackjack_play_button" />
-
-    <ImageView
         android:id="@+id/blackjackback"
-        android:layout_width="83dp"
-        android:layout_height="90dp"
-        android:layout_marginStart="-3dp"
-        android:layout_marginTop="-2dp"
+        android:layout_width="64dp"
+        android:layout_height="68dp"
+        android:contentDescription="Back"
+        android:src="@drawable/blackjack_x"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/blackjack_x" />
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/coinHolder"
+        android:layout_width="170dp"
+        android:layout_height="72dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="-18dp"
+        android:contentDescription="Chud Coins"
+        android:src="@drawable/blackjack_coin_holder"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/blackjackCoinCount"
+        android:layout_width="90dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:text="0"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/blackjackTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="78dp"
+        android:text="CHUD BLACKJACK"
+        android:textColor="#FFFFFF"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/blackjackStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:text="A game costs 100 coins. Beat the dealer to win 200."
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/blackjackTitle" />
+
+    <TextView
+        android:id="@+id/blackjackNumberLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="64dp"
+        android:text="YOUR TOTAL"
+        android:textColor="#F5D788"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/blackjackStatus" />
+
+    <TextView
+        android:id="@+id/blackjackNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="15"
+        android:textColor="#FFFFFF"
+        android:textSize="42sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/blackjackNumberLabel" />
+
+    <TextView
+        android:id="@+id/blackjackDealerNumber"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Dealer: ?"
+        android:textColor="#F5D788"
+        android:textSize="13sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/blackjackNumber" />
+
+    <FrameLayout
+        android:id="@+id/blackjackPlay"
+        android:layout_width="172dp"
+        android:layout_height="72dp"
+        android:layout_marginBottom="120dp"
+        android:contentDescription="Play Blackjack for 100 coins"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription=""
+            android:scaleType="fitXY"
+            android:src="@drawable/blackjack_play_button" />
+
+        <TextView
+            android:id="@+id/blackjackPlayLabel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:gravity="center"
+            android:text="PLAY 100"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/blackjackActions"
+        android:layout_width="0dp"
+        android:layout_height="76dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="112dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <FrameLayout
+            android:id="@+id/blackjackHit"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="" android:scaleType="fitXY" android:src="@drawable/blackjack_hit_button" />
+            <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:clickable="false" android:gravity="center" android:text="HIT" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/blackjackStand"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="" android:scaleType="fitXY" android:src="@drawable/blackjack_stand_button" />
+            <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:clickable="false" android:gravity="center" android:text="STAND" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+        </FrameLayout>
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

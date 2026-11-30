@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Assumed model: users/{uid} is private and stores one player's email,
+    // currency, level, last feed/check-in dates, tap count, inventory maps,
+    // and equipped clothing. There are no collection queries or subcollections.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validPlayer(data) {
+      return data.keys().hasAll([
+          'email', 'coins', 'level', 'lastFedAt', 'tapCount',
+          'foodInventory', 'clothingInventory', 'equippedClothing', 'lastDailyLogin'
+        ])
+        && data.keys().hasOnly([
+          'email', 'coins', 'level', 'lastFedAt', 'tapCount',
+          'foodInventory', 'clothingInventory', 'equippedClothing', 'lastDailyLogin', 'growthPoints', 'username'
+        ])
+        && data.email is string && data.email.size() <= 254
+        && data.email == request.auth.token.email
+        && data.coins is int && data.coins >= 0 && data.coins <= 1000000000
+        && data.level is int && data.level >= -1000000000 && data.level <= 1000000000
+        && data.lastFedAt is int && data.lastFedAt >= 0
+        && data.tapCount is int && data.tapCount >= 0 && data.tapCount <= 1000000000
+        && data.foodInventory is map && data.foodInventory.keys().size() <= 100
+        && data.clothingInventory is map && data.clothingInventory.keys().size() <= 100
+        && data.equippedClothing is string && data.equippedClothing.size() <= 80
+        && data.lastDailyLogin is string
+        && data.lastDailyLogin.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && (!('growthPoints' in data)
+          || (data.growthPoints is int && data.growthPoints >= 0 && data.growthPoints < 100))
+        && (!('username' in data)
+          || (data.username is string && data.username.matches('^[A-Za-z0-9_ ]{1,24}$')));
+    }
+
+    match /users/{userId} {
+      // Email is private, so saves can only be read individually by their owner.
+      allow get: if isOwner(userId);
+      allow list, delete: if false;
+
+      allow create: if isOwner(userId) && validPlayer(request.resource.data);
+      allow update: if isOwner(userId)
+        && validPlayer(request.resource.data)
+        && request.resource.data.email == resource.data.email;
+    }
+  }
+}

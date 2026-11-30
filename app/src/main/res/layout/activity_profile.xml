@@ -5,46 +5,120 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/noart"
+    android:background="@drawable/profile_background"
     tools:context=".ProfileActivity">
-
-    <TextView
-        android:id="@+id/textView6"
-        android:layout_width="167dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="120dp"
-        android:layout_marginTop="76dp"
-        android:text="ProfilePage"
-        android:textSize="30sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/textView10"
-        android:layout_width="106dp"
-        android:layout_height="58dp"
-        android:layout_marginEnd="56dp"
-        android:layout_marginBottom="136dp"
-        android:text="log out"
-        android:textSize="30sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
 
     <ImageView
         android:id="@+id/profileback"
-        android:layout_width="68dp"
-        android:layout_height="82dp"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:contentDescription="Back"
+        android:padding="8dp"
+        android:src="@drawable/blackjack_x"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/blackjack_x" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <ImageView
-        android:id="@+id/logoutback"
-        android:layout_width="122dp"
-        android:layout_height="53dp"
-        android:layout_marginEnd="43dp"
-        android:layout_marginBottom="64dp"
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:srcCompat="@drawable/blackjack_hit_button" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="42dp"
+            android:paddingBottom="28dp">
+
+            <TextView
+                android:id="@+id/profileTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PLAYER PROFILE"
+                android:textColor="#2D2117"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="ACCOUNT EMAIL"
+                android:textColor="#443323"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/profileEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/profile_usernameholder"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:padding="8dp"
+                android:textColor="#FFFFFF"
+                android:textSize="9sp"
+                tools:text="player@example.com" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="USERNAME"
+                android:textColor="#443323"
+                android:textSize="10sp" />
+
+            <EditText
+                android:id="@+id/profileUsername"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/profile_usernameholder"
+                android:hint="Enter username"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLength="24"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#D9CCBD"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/saveUsername"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#57402D"
+                android:text="SAVE USERNAME"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/changePassword"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="14dp"
+                android:backgroundTint="#806144"
+                android:text="CHANGE PASSWORD"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp" />
+
+            <Button
+                android:id="@+id/logoutback"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="32dp"
+                android:backgroundTint="#8D3F32"
+                android:text="LOG OUT"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

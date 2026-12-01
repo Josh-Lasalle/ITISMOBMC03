@@ -57,9 +57,9 @@ public final class GachaRevealDialog {
         tray.setScaleY(0.75f);
         tray.setAlpha(0f);
         tray.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(220L).start();
-        itemImage.setVisibility(View.GONE);
-        itemName.setVisibility(View.GONE);
-        rarity.setVisibility(View.GONE);
+        itemImage.setVisibility(View.INVISIBLE);
+        itemName.setVisibility(View.INVISIBLE);
+        rarity.setVisibility(View.INVISIBLE);
 
         handler.postDelayed(() -> openTray(activity, dialog, items, index, chudLevel, progress, tray,
                 itemImage, itemName, rarity), CLOSED_TRAY_MS);
@@ -88,6 +88,7 @@ public final class GachaRevealDialog {
             itemName.setText(item.name);
             itemName.setVisibility(View.VISIBLE);
             rarity.setText(GachaCatalog.rarityName(item.rarity));
+            rarity.setTextColor(GachaCatalog.rarityColor(item.rarity));
             rarity.setVisibility(View.VISIBLE);
 
             handler.postDelayed(() -> revealAt(activity, dialog, items, index + 1, chudLevel, progress,

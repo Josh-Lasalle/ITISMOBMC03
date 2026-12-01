@@ -8,6 +8,7 @@ public final class GachaCatalog {
     public static final int SINGLE_PULL_COST = 100;
     public static final int TEN_PULL_COST = 900;
     public static final int GROWTH_POINTS_PER_LEVEL = 100;
+    public static final int MAX_CHUD_LEVEL = 4;
 
     public enum Banner { FOOD, CLOTHING }
     public enum Rarity { COMMON, RARE, EPIC, LEGENDARY }
@@ -36,8 +37,11 @@ public final class GachaCatalog {
 
         /** Clothing remains a single inventory item; its sprite follows Chud's current level. */
         public int imageForChudLevel(long level) {
+            if ("burger_suit_legendary".equals(id) && level == 2 && largeImageResource != 0) {
+                return largeImageResource;
+            }
             if (level <= 1 && smallImageResource != 0) return smallImageResource;
-            if (level <= 3) {
+            if (level < 3) {
                 if (mediumImageResource != 0) return mediumImageResource;
                 if (largeImageResource != 0) return largeImageResource;
                 if (smallImageResource != 0) return smallImageResource;
@@ -77,7 +81,7 @@ public final class GachaCatalog {
     private static final Item[] ALL_FOOD = concat(FOOD_COMMON, FOOD_RARE, FOOD_EPIC, FOOD_LEGENDARY);
 
     private static final Item[] CLOTHING_COMMON = {
-            clothing("banana_suit_common", "Banana Suit", Rarity.COMMON,
+            clothing("banana_suit_common", "Banana Hat", Rarity.COMMON,
                     R.drawable.clothing_banana_small_common, 0, R.drawable.clothing_banana_big_common)
     };
     private static final Item[] CLOTHING_RARE = {
@@ -85,10 +89,10 @@ public final class GachaCatalog {
                     R.drawable.clothing_wings_small_rare, 0, R.drawable.clothing_wings_big_rare)
     };
     private static final Item[] CLOTHING_EPIC = {
-            clothing("sushi_suit_epic", "Sushi Suit", Rarity.EPIC, R.drawable.clothing_sushi_epic)
+            clothing("sushi_suit_epic", "Sushi Hat", Rarity.EPIC, R.drawable.clothing_sushi_epic)
     };
     private static final Item[] CLOTHING_LEGENDARY = {
-            clothing("burger_suit_legendary", "Royal Burger Suit", Rarity.LEGENDARY,
+            clothing("burger_suit_legendary", "Royal Burger Hat", Rarity.LEGENDARY,
                     R.drawable.clothing_burger_small_legendary,
                     R.drawable.clothing_burger_medium_legendary,
                     R.drawable.clothing_burger_big_legendary)
@@ -133,6 +137,17 @@ public final class GachaCatalog {
     public static String rarityName(Rarity rarity) {
         String value = rarity.name().toLowerCase(Locale.US);
         return Character.toUpperCase(value.charAt(0)) + value.substring(1);
+    }
+
+    /** Text colors chosen to match the rarity accents in the tray artwork. */
+    public static int rarityColor(Rarity rarity) {
+        switch (rarity) {
+            case COMMON: return 0xFF68727A;
+            case RARE: return 0xFF2779C7;
+            case EPIC: return 0xFF8739A8;
+            case LEGENDARY: return 0xFFB77900;
+            default: return 0xFF000000;
+        }
     }
 
     public static int closedTray(Rarity rarity) {

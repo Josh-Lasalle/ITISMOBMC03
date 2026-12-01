@@ -11,6 +11,19 @@
     tools:context=".CustomizationActivity">
 
     <ImageView
+        android:id="@+id/equippedCapeCloset"
+        android:layout_width="304dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="281dp"
+        android:layout_marginBottom="148dp"
+        android:scaleType="matrix"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/chud3closet"
+        app:layout_constraintStart_toStartOf="@id/chud3closet"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
         android:id="@+id/chud3closet"
         android:layout_width="234dp"
         android:layout_height="0dp"
@@ -27,40 +40,13 @@
         android:id="@+id/equippedClothingCloset"
         android:layout_width="234dp"
         android:layout_height="0dp"
-        android:layout_marginTop="281dp"
-        android:layout_marginEnd="188dp"
-        android:layout_marginBottom="148dp"
         android:contentDescription="Equipped clothing"
-        android:scaleType="fitCenter"
+        android:scaleType="matrix"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <com.example.feedchud.ChudBlinkView
-        android:layout_width="234dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="281dp"
-        android:layout_marginEnd="188dp"
-        android:layout_marginBottom="148dp"
-        android:importantForAccessibility="no"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/chudLevel"
-        android:layout_width="120dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="244dp"
-        android:gravity="center"
-        android:text="Level 0"
-        android:textColor="@android:color/white"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintBottom_toBottomOf="@id/chud3closet"
+        app:layout_constraintEnd_toEndOf="@id/chud3closet"
+        app:layout_constraintStart_toStartOf="@id/chud3closet"
+        app:layout_constraintTop_toTopOf="@id/chud3closet" />
 
     <ImageView
         android:id="@+id/closetside"
@@ -94,16 +80,16 @@
         android:id="@+id/closetscroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="12dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="170dp"
+        android:layout_marginEnd="18dp"
         android:layout_marginBottom="12dp"
         app:layout_constrainedHeight="true"
         app:layout_constrainedWidth="true"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHeight_percent="0.64"
-        app:layout_constraintTop_toBottomOf="@+id/chudLevel"
-        app:layout_constraintWidth_percent="0.42">
+        app:layout_constraintEnd_toEndOf="@id/closetside"
+        app:layout_constraintStart_toStartOf="@id/closetside"
+        app:layout_constraintTop_toTopOf="@id/closetside">
 
         <LinearLayout
             android:id="@+id/clothingInventoryList"

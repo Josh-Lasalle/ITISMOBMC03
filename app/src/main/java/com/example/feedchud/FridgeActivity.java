@@ -1,12 +1,17 @@
 package com.example.feedchud;
 
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.os.Bundle;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.Gravity;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.constraintlayout.widget.ConstraintLayout;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,6 +34,14 @@ public class FridgeActivity extends AppCompatActivity {
     private FirebaseUser user;
     private LinearLayout foodInventoryList;
     private TextView fridgeLevel;
+    private TextView feedTargetLabel;
+    private View root;
+    private ImageView dragPreview;
+    private GachaCatalog.Item draggingItem;
+    private float downRawX;
+    private float downRawY;
+    private boolean dragStarted;
+    private int touchSlop;
     private final Set<String> feedingItems = new HashSet<>();
     private long currentLevel;
     private long currentGrowthPoints;
@@ -45,8 +58,11 @@ public class FridgeActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.fridgeback).setOnClickListener(view -> finish());
+        root = findViewById(R.id.main);
+        touchSlop = ViewConfiguration.get(this).getScaledTouchSlop();
         foodInventoryList = findViewById(R.id.foodInventoryList);
         fridgeLevel = findViewById(R.id.fridgeLevel);
+        feedTargetLabel = findViewById(R.id.feedTargetLabel);
         repository = new GameRepository();
     }
 
@@ -66,7 +82,8 @@ public class FridgeActivity extends AppCompatActivity {
             if (snapshot == null || !snapshot.exists()) return;
 
             Long level = snapshot.getLong("level");
-            currentLevel = level == null ? 0L : level;
+            currentLevel = level == null ? 0L : Math.max(0L, Math.min(level, GachaCatalog.MAX_CHUD_LEVEL));
+            ((ImageView) findViewById(R.id.feedTargetChud)).setImageResource(ChudAppearance.drawableForLevel(currentLevel));
             Long points = snapshot.getLong("growthPoints");
             currentGrowthPoints = points == null ? 0L : points;
             fridgeLevel.setText("Chud level: " + currentLevel + "  ·  Growth " + currentGrowthPoints + "/" + GachaCatalog.GROWTH_POINTS_PER_LEVEL);
@@ -101,13 +118,27 @@ public class FridgeActivity extends AppCompatActivity {
         }
 
         if (visibleItems == 0) {
+            MaterialCardView emptyCard = new MaterialCardView(this);
+            LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            cardParams.topMargin = dp(120);
+            cardParams.leftMargin = dp(8);
+            cardParams.rightMargin = dp(8);
+            emptyCard.setLayoutParams(cardParams);
+            emptyCard.setRadius(dp(12));
+            emptyCard.setCardElevation(dp(2));
+            emptyCard.setCardBackgroundColor(Color.WHITE);
+            emptyCard.setStrokeWidth(dp(1));
+            emptyCard.setStrokeColor(Color.rgb(205, 190, 164));
+
             TextView emptyMessage = new TextView(this);
             emptyMessage.setText("Your fridge is empty. Pull food from the Food Gacha first.");
             emptyMessage.setTextColor(Color.DKGRAY);
-            emptyMessage.setTextSize(17f);
+            emptyMessage.setTextSize(14f);
             emptyMessage.setGravity(Gravity.CENTER);
-            emptyMessage.setPadding(dp(20), dp(28), dp(20), dp(28));
-            foodInventoryList.addView(emptyMessage);
+            emptyMessage.setPadding(dp(16), dp(16), dp(16), dp(16));
+            emptyCard.addView(emptyMessage);
+            foodInventoryList.addView(emptyCard);
         }
     }
 
@@ -155,13 +186,90 @@ public class FridgeActivity extends AppCompatActivity {
         details.addView(quantity);
 
         card.addView(row);
-        card.setClickable(true);
-        card.setFocusable(true);
-        card.setOnClickListener(view -> confirmFeed(item));
+        image.setOnTouchListener((view, event) -> handleFoodTouch(view, event, item));
         return card;
     }
 
+    /** Handles drag gestures directly so feeding does not depend on Android's native drag-and-drop API. */
+    private boolean handleFoodTouch(View source, MotionEvent event, GachaCatalog.Item item) {
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                draggingItem = item;
+                downRawX = event.getRawX();
+                downRawY = event.getRawY();
+                dragStarted = false;
+                source.getParent().requestDisallowInterceptTouchEvent(true);
+                return true;
+            case MotionEvent.ACTION_MOVE:
+                if (draggingItem == null) return true;
+                float dx = event.getRawX() - downRawX;
+                float dy = event.getRawY() - downRawY;
+                if (!dragStarted && (dx * dx + dy * dy) >= touchSlop * touchSlop) {
+                    dragStarted = true;
+                    source.getParent().requestDisallowInterceptTouchEvent(true);
+                    showDragPreview(item);
+                    feedTargetLabel.setText("DROP TO FEED!");
+                }
+                if (dragStarted) moveDragPreview(event.getRawX(), event.getRawY());
+                return true;
+            case MotionEvent.ACTION_UP:
+                if (dragStarted) {
+                    Rect targetBounds = new Rect();
+                    findViewById(R.id.feedTargetChud).getGlobalVisibleRect(targetBounds);
+                    boolean droppedOnChud = targetBounds.contains(Math.round(event.getRawX()), Math.round(event.getRawY()));
+                    endDrag();
+                    if (droppedOnChud) feed(item);
+                } else if (draggingItem != null) {
+                    confirmFeed(item);
+                    draggingItem = null;
+                }
+                source.getParent().requestDisallowInterceptTouchEvent(false);
+                return true;
+            case MotionEvent.ACTION_CANCEL:
+                endDrag();
+                source.getParent().requestDisallowInterceptTouchEvent(false);
+                return true;
+            default:
+                return true;
+        }
+    }
+
+    private void showDragPreview(GachaCatalog.Item item) {
+        dragPreview = new ImageView(this);
+        dragPreview.setImageResource(item.imageResource);
+        dragPreview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        dragPreview.setAlpha(0.9f);
+        dragPreview.setElevation(dp(12));
+        ConstraintLayout.LayoutParams params = new ConstraintLayout.LayoutParams(dp(64), dp(64));
+        params.leftToLeft = ConstraintLayout.LayoutParams.PARENT_ID;
+        params.topToTop = ConstraintLayout.LayoutParams.PARENT_ID;
+        ((ConstraintLayout) root).addView(dragPreview, params);
+        moveDragPreview(downRawX, downRawY);
+    }
+
+    private void moveDragPreview(float rawX, float rawY) {
+        if (dragPreview == null) return;
+        int[] rootLocation = new int[2];
+        root.getLocationOnScreen(rootLocation);
+        dragPreview.setX(rawX - rootLocation[0] - dp(32));
+        dragPreview.setY(rawY - rootLocation[1] - dp(32));
+    }
+
+    private void endDrag() {
+        if (dragPreview != null) {
+            ((ConstraintLayout) root).removeView(dragPreview);
+            dragPreview = null;
+        }
+        feedTargetLabel.setText("DRAG FOOD TO CHUD");
+        draggingItem = null;
+        dragStarted = false;
+    }
+
     private void confirmFeed(GachaCatalog.Item item) {
+        if (currentLevel >= GachaCatalog.MAX_CHUD_LEVEL) {
+            Toast.makeText(this, "Chud is already at max level.", Toast.LENGTH_SHORT).show();
+            return;
+        }
         new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setTitle("Feed")
                 .setMessage("Feed " + item.name + " to Chud? It gives " + item.foodGrowthPoints + " growth points. Chud needs "

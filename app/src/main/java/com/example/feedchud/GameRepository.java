@@ -56,14 +56,19 @@ public final class GameRepository {
                 updates.put("lastDailyLogin", today);
                 rewardGranted = true;
             } else {
+                long savedLevel = value(snapshot, "level");
+                long level = Math.max(0L, Math.min(GachaCatalog.MAX_CHUD_LEVEL, savedLevel));
                 Long lastFedAt = snapshot.getLong("lastFedAt");
                 if (lastFedAt != null && now - lastFedAt >= 24L * 60L * 60L * 1000L) {
                     long missedDays = (now - lastFedAt) / (24L * 60L * 60L * 1000L);
-                    long level = value(snapshot, "level");
-                    updates.put("level", level - missedDays);
+                    level = Math.max(0L, level - missedDays);
                     updates.put("lastFedAt", lastFedAt + missedDays * 24L * 60L * 60L * 1000L);
                 }
-                if (snapshot.getLong("growthPoints") == null) updates.put("growthPoints", 0L);
+                if (level != savedLevel) updates.put("level", level);
+                long growthPoints = value(snapshot, "growthPoints");
+                if (snapshot.getLong("growthPoints") == null || level >= GachaCatalog.MAX_CHUD_LEVEL && growthPoints != 0L) {
+                    updates.put("growthPoints", 0L);
+                }
                 if (snapshot.getString("username") == null) {
                     String username = email == null || !email.contains("@") ? "ChudPlayer" : email.substring(0, email.indexOf('@'));
                     username = username.replaceAll("[^A-Za-z0-9_ ]", "");
@@ -104,13 +109,18 @@ public final class GameRepository {
             if (!snapshot.exists()) throw new IllegalStateException("Player save was not found.");
             Map<String, Object> inventory = inventory(snapshot.get("foodInventory"));
             migrateLegacyInventory(inventory, GachaCatalog.Banner.FOOD);
+            long currentLevel = Math.max(0L, Math.min(GachaCatalog.MAX_CHUD_LEVEL, value(snapshot, "level")));
+            if (currentLevel >= GachaCatalog.MAX_CHUD_LEVEL) {
+                throw new IllegalStateException("Chud has reached the maximum level (" + GachaCatalog.MAX_CHUD_LEVEL + ").");
+            }
             long count = quantity(inventory.get(foodId));
             if (count <= 0) throw new IllegalStateException("You don't have any " + item.name + " to feed Chud.");
             if (count == 1) inventory.remove(foodId); else inventory.put(foodId, count - 1);
             long points = value(snapshot, "growthPoints") + item.foodGrowthPoints;
-            long levels = points / GachaCatalog.GROWTH_POINTS_PER_LEVEL;
-            long remainder = points % GachaCatalog.GROWTH_POINTS_PER_LEVEL;
-            long level = value(snapshot, "level") + levels;
+            long possibleLevels = points / GachaCatalog.GROWTH_POINTS_PER_LEVEL;
+            long level = Math.min(GachaCatalog.MAX_CHUD_LEVEL, currentLevel + possibleLevels);
+            long levels = level - currentLevel;
+            long remainder = level >= GachaCatalog.MAX_CHUD_LEVEL ? 0L : points % GachaCatalog.GROWTH_POINTS_PER_LEVEL;
             tx.update(ref, "foodInventory", inventory, "level", level,
                     "growthPoints", remainder, "lastFedAt", System.currentTimeMillis());
             return new FeedResult(level, remainder, levels);

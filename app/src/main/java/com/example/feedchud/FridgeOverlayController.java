@@ -67,8 +67,6 @@ public final class FridgeOverlayController {
                 close();
             }, 90L);
         });
-        // Chud is visible on the home scene underneath the fridge overlay.
-        overlay.findViewById(R.id.feedTarget).setVisibility(View.GONE);
     }
 
     public void show() {

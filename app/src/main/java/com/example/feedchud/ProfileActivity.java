@@ -166,11 +166,18 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void logout() {
         auth.signOut();
-        goToLogin();
+        goToTitle();
     }
 
     private void goToLogin() {
         Intent intent = new Intent(this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
+    }
+
+    private void goToTitle() {
+        Intent intent = new Intent(this, TitleActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();

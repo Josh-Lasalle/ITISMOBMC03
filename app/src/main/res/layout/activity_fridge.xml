@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/fridge"
-    tools:context=".FridgeActivity">
+    tools:context=".MainActivity">
 
     <FrameLayout
         android:id="@+id/fridgeback"
@@ -56,39 +56,6 @@
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
-    <FrameLayout
-        android:id="@+id/feedTarget"
-        android:layout_width="190dp"
-        android:layout_height="158dp"
-        android:layout_marginTop="58dp"
-        android:background="@drawable/home_coin_holder"
-        android:contentDescription="Drop food here to feed Chud"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <TextView
-            android:id="@+id/feedTargetLabel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top|center_horizontal"
-            android:gravity="center"
-            android:paddingTop="8dp"
-            android:text="DRAG FOOD TO CHUD"
-            android:textColor="@android:color/white"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <ImageView
-            android:id="@+id/feedTargetChud"
-            android:layout_width="108dp"
-            android:layout_height="108dp"
-            android:layout_gravity="bottom|center_horizontal"
-            android:contentDescription="Chud feeding target"
-            android:scaleType="fitCenter"
-            android:src="@drawable/chud_3" />
-    </FrameLayout>
 
     <ScrollView
         android:id="@+id/fridgescroll"

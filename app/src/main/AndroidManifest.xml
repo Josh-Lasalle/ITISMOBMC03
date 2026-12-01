@@ -27,10 +27,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".FridgeActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".FoodGachaActivity"
             android:exported="false"
             android:theme="@style/Theme.FeedChud"

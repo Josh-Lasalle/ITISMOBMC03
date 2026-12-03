@@ -1,6 +1,5 @@
 package com.example.feedchud;
 
-/** Maps saved Chud levels directly to the matching body sprite. */
 public final class ChudAppearance {
     private ChudAppearance() { }
 

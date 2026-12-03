@@ -3,7 +3,6 @@ package com.example.feedchud;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Pull prices, rarity odds, and the items available in each banner. */
 public final class GachaCatalog {
     public static final int SINGLE_PULL_COST = 100;
     public static final int TEN_PULL_COST = 900;
@@ -35,7 +34,6 @@ public final class GachaCatalog {
             this.largeImageResource = largeImageResource;
         }
 
-        /** Clothing remains a single inventory item; its sprite follows Chud's current level. */
         public int imageForChudLevel(long level) {
             if ("burger_suit_legendary".equals(id) && level == 2 && largeImageResource != 0) {
                 return largeImageResource;
@@ -139,7 +137,6 @@ public final class GachaCatalog {
         return Character.toUpperCase(value.charAt(0)) + value.substring(1);
     }
 
-    /** Text colors chosen to match the rarity accents in the tray artwork. */
     public static int rarityColor(Rarity rarity) {
         switch (rarity) {
             case COMMON: return 0xFF68727A;

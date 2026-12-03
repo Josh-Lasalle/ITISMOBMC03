@@ -12,7 +12,6 @@ import androidx.appcompat.app.AlertDialog;
 
 import java.util.List;
 
-/** Shows rarity-colored closed trays before opening and revealing each pull. */
 public final class GachaRevealDialog {
     private static final long CLOSED_TRAY_MS = 650L;
     private static final long BETWEEN_REVEALS_MS = 1050L;

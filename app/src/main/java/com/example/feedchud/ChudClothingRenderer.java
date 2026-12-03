@@ -7,7 +7,6 @@ import android.widget.ImageView;
 
 import androidx.core.content.ContextCompat;
 
-/** Places pixel-art hats and capes against Chud's level-specific 61x61 sprite. */
 public final class ChudClothingRenderer {
     private static final int[] HEAD_TOP = {5, 2, 4, 7, 4};
     private static final int[] CAPE_TOP = {20, 25, 18, 24, 20};

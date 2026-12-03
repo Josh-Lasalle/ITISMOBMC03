@@ -21,7 +21,6 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-/** Keeps the fridge screen and the home screen in one view tree for continuous feeding drags. */
 public final class FridgeOverlayController {
     private final Activity activity;
     private final View overlay;

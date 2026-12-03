@@ -14,7 +14,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
 
-/** Client-side game state for the class demo. */
 public final class GameRepository {
     public static final int DAILY_LOGIN_REWARD = 300;
     public static final int TAP_REWARD = 1;
